@@ -1,5 +1,6 @@
 import { collection, getDocs, doc, getDoc, addDoc, deleteDoc } from "firebase/firestore";
 import { db } from "../config/firebase.js";
+import { DocumentReference } from "firebase/firestore/lite";
 
 const booksCollection = collection(db, "books");
 
@@ -38,7 +39,7 @@ export const createBook = async (data) => {
 export const deleteBook = async (id) => {
   const reference = doc(db, "books", id);
 
-  const snapshot = await getDoc(bookDoc);
+  const snapshot = await getDoc(reference);
 
   if (!snapshot.exists()) {
     return null;
